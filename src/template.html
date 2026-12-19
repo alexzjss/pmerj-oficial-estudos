@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFO PMERJ — Plataforma Completa de Estudos (Banca CESGRANRIO)</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">PM</div>
+        <div>
+          <h1>CFO PMERJ • QOEM</h1>
+          <span>CESGRANRIO • Plano 12 Semanas</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList"></nav>
+
+      <div class="sidebar-footer">
+        <div class="pomodoro-box">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:700;text-transform:uppercase">Cronômetro Pomodoro</div>
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <div class="pomo-controls">
+            <button class="btn btn-sm btn-primary" id="pomoToggle">Iniciar</button>
+            <button class="btn btn-sm" id="pomoReset">Reset</button>
+            <button class="btn btn-sm" id="pomoMode" title="Alternar 25/50 min">25m</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="btn btn-sm menu-toggle" id="menuToggle">☰ Menu</button>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="globalSearch" placeholder="Buscar tópico, lei, súmula, questão ou flashcard..." autocomplete="off" />
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm" id="themeToggle" title="Alternar modo claro/escuro">☀️ Claro</button>
+          <button class="btn btn-sm" id="exportBtn" title="Exportar backup JSON do seu progresso">⬇ Exportar</button>
+          <label class="btn btn-sm" style="cursor:pointer" title="Importar backup JSON">
+            ⬆ Importar
+            <input type="file" id="importInput" accept=".json" style="display:none" />
+          </label>
+        </div>
+      </header>
+
+      <main class="content" id="appMain"></main>
+    </div>
+  </div>
+
+  <script>/*__INLINE_DATA__*/</script>
+  <script>/*__INLINE_APP__*/</script>
+</body>
+</html>
