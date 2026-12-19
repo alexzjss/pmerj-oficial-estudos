@@ -27,14 +27,14 @@ window.PMERJ_DATA.subjects.push({
         </ul>
         <h4>2. Hierarquia dos Tratados no Brasil (STF RE 466.343) e Controle de Convencionalidade</h4>
         <ul>
-          <li><strong>Rito Art. 5º, §3º CF (2 turnos, 3/5 cada Casa):</strong> equivalente a <strong>Emenda Constitucional</strong> (4 tratados até hoje: Convenção PCD + Protocolo, Tratado de Marraquexe, Convenção Interamericana contra o Racismo).</li>
+          <li><strong>Rito Art. 5º, §3º CF (2 turnos, 3/5 cada Casa):</strong> equivalente a <strong>Emenda Constitucional</strong> (4 atos internacionais — 3 convenções + 1 protocolo facultativo: Convenção PCD e seu Protocolo Facultativo [Dec. 6.949/09], Tratado de Marraquexe [Dec. 9.522/18] e Convenção Interamericana contra o Racismo [Dec. 10.932/22]).</li>
           <li><strong>Demais Tratados de DH (ex.: Pacto de São José):</strong> status <strong>SUPRALEGAL</strong> (acima das leis ordinárias, abaixo da CF/88).</li>
           <li><strong>Tratados Comuns (não-DH):</strong> status de <strong>Lei Ordinária</strong>.</li>
           <li><strong>Controle de Convencionalidade:</strong> compatibilização das leis internas com tratados internacionais de DH (difuso — todo juiz brasileiro pode fazer; concentrado — Corte IDH).</li>
         </ul>
       `,
       keyPoints: [
-        "Decore os 4 tratados com status de Emenda Constitucional no Brasil (art. 5º, §3º CF): Convenção PCD (2009), Protocolo Facultativo PCD (2009), Tratado de Marraquexe (2018) e Convenção Interamericana contra o Racismo (2022)!",
+        "Decore os atos internacionais com status de Emenda Constitucional no Brasil (art. 5º, §3º CF): Convenção PCD e seu Protocolo Facultativo (Dec. 6.949/09), Tratado de Marraquexe (Dec. 9.522/18) e Convenção Interamericana contra o Racismo (Dec. 10.932/22).",
         "Pacto de São José da Costa Rica (Decreto 678/92) tem status SUPRALEGAL (STF RE 466.343).",
         "Indivíduos NÃO podem acionar diretamente a Corte IDH — devem peticionar primeiro à Comissão Interamericana (CIDH), após esgotamento dos recursos internos (salvo demora injustificada).",
         "Características dos DH: Universalidade, Indivisibilidade, Interdependência, Inalienabilidade, Imprescritibilidade, Historicidade e Vedação ao Retrocesso."
@@ -169,7 +169,7 @@ window.PMERJ_DATA.subjects.push({
         "Sentença da Corte Interamericana de Direitos Humanos no Caso Nova Brasília"
       ],
       summary: `
-        <h4>1. ADPF 635 ("ADPF das Favelas") — Julgamento de Mérito pelo STF (Abril/2025)! — QUESTÃO GARANTIDA NA PROVA!</h4>
+        <h4>1. ADPF 635 ("ADPF das Favelas") — Julgamento de Mérito pelo STF (Abril/2025) — Altíssima Incidência no CFO PMERJ</h4>
         <p>Proposta pelo PSB em 2019 (Rel. Min. Edson Fachin; voto <em>per curiam</em> unânime em 03/04/2025). O Plenário do STF julgou <strong>PARCIALMENTE PROCEDENTE</strong> a ADPF 635 para:</p>
         <ul>
           <li><strong>Natureza estrutural do litígio:</strong> reconheceu a omissão parcial do Estado e a violação de direitos fundamentais (e também a grave violação de DH por organizações criminosas que dominam territórios), mas <strong>NÃO reconheceu o Estado de Coisas Inconstitucional (ECI)</strong> diante dos avanços normativos do RJ!</li>
@@ -179,7 +179,7 @@ window.PMERJ_DATA.subjects.push({
           <li><strong>Operações em Escolas/Hospitais e Uso de Helicópteros:</strong> proteção reforçada ao entorno de escolas, creches e unidades de saúde (exigência de proporcionalidade estrita e ambulâncias disponíveis); vedação do uso de helicópteros como plataforma de tiros indiscriminados; <strong>excepcionalidade de buscas domiciliares</strong> (só de dia com mandado ou fundadas razões em flagrante).</li>
           <li><strong>Investigação Independente e Polícia Federal:</strong> atuação do <strong>MP/RJ</strong> no controle externo e instauração de inquérito pela <strong>Polícia Federal</strong> para investigar organizações criminosas com repercussão interestadual/internacional e lavagem de dinheiro no RJ; determinação de plano para <strong>recuperação territorial</strong> de áreas dominadas pelo crime organizado!</li>
         </ul>
-        <h4>2. Caso Favela Nova Brasília vs. Brasil — Corte IDH (Sentença de 16/02/2017) — QUESTÃO GARANTIDA!</h4>
+        <h4>2. Caso Favela Nova Brasília vs. Brasil — Corte IDH (Sentença de 16/02/2017) — Altíssima Incidência</h4>
         <ul>
           <li><strong>Fatos:</strong> Duas incursões da Polícia Civil do RJ na Favela Nova Brasília (Complexo do Alemão) em <strong>18/10/1994</strong> (13 homens mortos, sendo 4 crianças, + 3 mulheres vítimas de violência sexual/estupro) e <strong>08/05/1995</strong> (13 homens mortos) = <strong>26 mortos e 3 mulheres violentadas</strong>.</li>
           <li><strong>Condenação do Brasil:</strong> Como o Brasil só reconheceu a competência da Corte em 10/12/1998, a Corte condenou o Estado brasileiro pelas falhas posteriores na investigação — violação aos <strong>arts. 8.1 (garantias judiciais — independência, imparcialidade, devida diligência e prazo razoável), 25 (proteção judicial) e 5.1 (integridade pessoal dos familiares)</strong> da Convenção Americana (CADH).</li>

@@ -153,7 +153,7 @@ window.PMERJ_DATA.studyPlan = {
         { day: "Qua", subjects: ["dh", "const"], topics: ["dh-7", "const-8"], focus: "Fundamentos Constitucionais de Direitos Humanos + Revisão de Ordem Social e MP", review: "Flashcards SM-2" },
         { day: "Qui", subjects: ["penal", "cpp"], topics: ["penal-11", "cpp-9"], focus: "Jurisprudência STF/STJ em Direito Penal + Jurisprudência STF/STJ em Processo Penal (Súmulas quentes)", review: "Lei Seca: Interceptação 9.296 e LEP" },
         { day: "Sex", subjects: ["adm", "const", "penal", "cpp"], topics: ["adm-10", "cpp-8"], focus: "Bateria de 40 questões CESGRANRIO sobre os tópicos finais do edital", review: "Caderno de Erros" },
-        { day: "Sáb", subjects: ["cpp", "const"], topics: ["cpp-9", "const-3"], focus: "Treino Duplo de Discursiva (CPP + Const — 1h30) + Revisão de espelho", review: "100% do edital teoricamente coberto!" },
+        { day: "Sáb", subjects: ["cpp", "const"], topics: ["cpp-9", "const-3"], focus: "Treino Duplo de Discursiva (CPP + Const — 1h30) + Revisão de espelho", review: "Primeiro ciclo completo pelos 53 módulos concluído!" },
         { day: "Dom", subjects: ["adm", "const", "penal", "cpp", "cpm", "dh"], topics: ["adm-1", "dh-7"], focus: "Checklist de cobertura de todos os tópicos + Descanso estratégico", review: "Marco: Edital Fechado" }
       ]
     },

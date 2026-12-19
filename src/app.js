@@ -104,7 +104,20 @@
   function applyTheme() {
     document.body.classList.toggle("light", state.theme === "light");
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = state.theme === "light" ? "🌙 Escuro" : "☀️ Claro";
+    if (btn) btn.textContent = state.theme === "light" ? "🌙" : "☀️";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "light" ? "#f4f6fb" : "#0b1120");
+  }
+
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.classList.add("open");
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.classList.remove("open");
   }
 
   // Navigation
@@ -134,10 +147,44 @@
     nav.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
         ui.view = btn.dataset.nav;
-        document.getElementById("sidebar").classList.remove("open");
+        closeSidebar();
         render();
+        window.scrollTo({ top: 0 });
       });
     });
+
+    // Mobile Bottom Navigation Bar
+    const bnav = document.getElementById("bottomNav");
+    if (bnav) {
+      const extraActive = ["leiseca", "errors", "flashcards", "discursiva", "library"].includes(ui.view);
+      const pendingBadge = getActiveErrors("all").length;
+      const bottomItems = [
+        { id: "dashboard", icon: "📊", label: "Painel" },
+        { id: "plan", icon: "📅", label: "Plano" },
+        { id: "study", icon: "📚", label: "Apostilas" },
+        { id: "questions", icon: "🎯", label: "Questões" },
+        { id: "__more", icon: "☰", label: "Mais", active: extraActive, dot: pendingBadge }
+      ];
+      bnav.innerHTML = bottomItems.map((it) => `
+        <button class="bottom-nav-btn ${(it.active !== undefined ? it.active : ui.view === it.id) ? "active" : ""}" data-bnav="${it.id}">
+          <span>${it.icon}</span>
+          <span>${it.label}</span>
+          ${it.dot ? `<span class="bottom-nav-dot">${it.dot}</span>` : ""}
+        </button>
+      `).join("");
+      bnav.querySelectorAll("[data-bnav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.bnav === "__more") {
+            openSidebar();
+          } else {
+            ui.view = btn.dataset.bnav;
+            closeSidebar();
+            render();
+            window.scrollTo({ top: 0 });
+          }
+        });
+      });
+    }
   }
 
   // ==================== 1. DASHBOARD ====================
@@ -369,6 +416,16 @@
         </div>
 
         <div class="study-layout">
+          <div class="mobile-mod-bar">
+            <select class="mobile-select" id="mobileModSelect" aria-label="Selecionar módulo">
+              ${subj.modules.map((m, idx) => `<option value="${m.id}" ${m.id === mod.id ? "selected" : ""}>Módulo ${idx + 1}: ${esc(m.title)} ${state.completedModules[m.id] ? "✓" : ""}</option>`).join("")}
+            </select>
+            <div class="mobile-nav-pair">
+              <button class="btn btn-sm" id="prevModBtn" ${subj.modules.findIndex((x) => x.id === mod.id) === 0 ? "disabled" : ""}>← Módulo Anterior</button>
+              <button class="btn btn-sm btn-primary" id="nextModBtn" ${subj.modules.findIndex((x) => x.id === mod.id) === subj.modules.length - 1 ? "disabled" : ""}>Próximo Módulo →</button>
+            </div>
+          </div>
+
           <div class="module-list">
             ${subj.modules.map((m, idx) => `
               <div class="module-item ${m.id === mod.id ? "active" : ""} ${state.completedModules[m.id] ? "done" : ""}" data-study-mod="${m.id}">
@@ -941,6 +998,12 @@
         </div>
 
         <div class="study-layout">
+          <div class="mobile-mod-bar">
+            <select class="mobile-select" id="mobileDiscSelect" aria-label="Selecionar questão discursiva">
+              ${list.map((d, idx) => `<option value="${d.id}" ${d.id === current.id ? "selected" : ""}>${idx + 1}. [${getSubject(d.subject).shortName}] ${esc(d.title)}</option>`).join("")}
+            </select>
+          </div>
+
           <div class="module-list">
             ${list.map((d, idx) => {
               const dSubj = getSubject(d.subject);
@@ -1113,6 +1176,22 @@
       ui.studyModule = el.dataset.studyMod;
       render();
     }));
+    const mobModSel = document.getElementById("mobileModSelect");
+    if (mobModSel) mobModSel.addEventListener("change", () => { ui.studyModule = mobModSel.value; render(); });
+    const prevModBtn = document.getElementById("prevModBtn");
+    if (prevModBtn) prevModBtn.addEventListener("click", () => {
+      const mods = getSubject(ui.studySubject).modules;
+      const i = mods.findIndex((x) => x.id === ui.studyModule);
+      if (i > 0) { ui.studyModule = mods[i - 1].id; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    const nextModBtn = document.getElementById("nextModBtn");
+    if (nextModBtn) nextModBtn.addEventListener("click", () => {
+      const mods = getSubject(ui.studySubject).modules;
+      const i = mods.findIndex((x) => x.id === ui.studyModule);
+      if (i < mods.length - 1) { ui.studyModule = mods[i + 1].id; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    const mobDiscSel = document.getElementById("mobileDiscSelect");
+    if (mobDiscSel) mobDiscSel.addEventListener("change", () => { ui.discSelected = mobDiscSel.value; ui.discShowModel = false; render(); });
     const toggleModDone = document.getElementById("toggleModDone");
     if (toggleModDone) {
       toggleModDone.addEventListener("click", () => {
@@ -1376,8 +1455,22 @@
   // ==================== EXPORT / IMPORT & TOPBAR ====================
   function setupTopbar() {
     document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+      const sb = document.getElementById("sidebar");
+      if (sb.classList.contains("open")) closeSidebar();
+      else openSidebar();
     });
+    const sbClose = document.getElementById("sidebarClose");
+    if (sbClose) sbClose.addEventListener("click", closeSidebar);
+    const sbBackdrop = document.getElementById("sidebarBackdrop");
+    if (sbBackdrop) sbBackdrop.addEventListener("click", closeSidebar);
+
+    const fab = document.getElementById("fabTop");
+    if (fab) {
+      window.addEventListener("scroll", () => {
+        fab.classList.toggle("show", window.scrollY > 320);
+      }, { passive: true });
+      fab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
     document.getElementById("themeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();

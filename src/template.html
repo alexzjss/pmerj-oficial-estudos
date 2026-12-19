@@ -2,19 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CFO PMERJ — Plataforma Completa de Estudos (Banca CESGRANRIO)</title>
   <style>/*__INLINE_CSS__*/</style>
 </head>
 <body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
       <div class="brand">
         <div class="brand-badge">PM</div>
-        <div>
+        <div style="flex:1;min-width:0">
           <h1>CFO PMERJ • QOEM</h1>
-          <span>CESGRANRIO • Plano 12 Semanas</span>
+          <span>CESGRANRIO • 12 Semanas</span>
         </div>
+        <button class="btn btn-sm sidebar-close" id="sidebarClose" aria-label="Fechar menu">✕</button>
       </div>
 
       <nav class="nav-list" id="navList"></nav>
@@ -34,16 +41,16 @@
 
     <div class="main-area">
       <header class="topbar">
-        <button class="btn btn-sm menu-toggle" id="menuToggle">☰ Menu</button>
+        <button class="btn btn-sm menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" id="globalSearch" placeholder="Buscar tópico, lei, súmula, questão ou flashcard..." autocomplete="off" />
+          <input type="search" class="search-input" id="globalSearch" placeholder="Buscar tópico, lei, súmula ou questão..." autocomplete="off" />
           <div class="search-results" id="searchResults"></div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-sm" id="themeToggle" title="Alternar modo claro/escuro">☀️ Claro</button>
-          <button class="btn btn-sm" id="exportBtn" title="Exportar backup JSON do seu progresso">⬇ Exportar</button>
-          <label class="btn btn-sm" style="cursor:pointer" title="Importar backup JSON">
+          <button class="btn btn-sm" id="themeToggle" title="Alternar modo claro/escuro">☀️</button>
+          <button class="btn btn-sm hide-xs" id="exportBtn" title="Exportar backup JSON">⬇ Exportar</button>
+          <label class="btn btn-sm hide-xs" style="cursor:pointer" title="Importar backup JSON">
             ⬆ Importar
             <input type="file" id="importInput" accept=".json" style="display:none" />
           </label>
@@ -53,6 +60,9 @@
       <main class="content" id="appMain"></main>
     </div>
   </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navegação rápida mobile"></nav>
+  <button class="fab-top" id="fabTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
   <script>/*__INLINE_DATA__*/</script>
   <script>/*__INLINE_APP__*/</script>

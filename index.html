@@ -2,7 +2,11 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CFO PMERJ — Plataforma Completa de Estudos (Banca CESGRANRIO)</title>
   <style>:root {
   --bg: #0b1120;
@@ -20,9 +24,8 @@
   --success-soft: rgba(16, 185, 129, 0.14);
   --danger: #ef4444;
   --danger-soft: rgba(239, 68, 68, 0.14);
-  --warning: #f59e0b;
   --radius: 12px;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -43,66 +46,79 @@ body.light {
   --success-soft: rgba(5, 150, 105, 0.12);
   --danger: #dc2626;
   --danger-soft: rgba(220, 38, 38, 0.1);
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; }
+/* Mobile-First Base */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  min-height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button, input, select, textarea { font-family: inherit; color: inherit; }
 
-.app-shell { display: flex; min-height: 100vh; }
+.app-shell { display: flex; min-height: 100vh; width: 100%; }
 
-/* Sidebar */
+/* Mobile Drawer Sidebar */
+.sidebar-backdrop {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(2px); z-index: 35;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
 .sidebar {
-  width: 256px;
+  width: min(290px, 84vw);
   background: var(--bg-elev);
   border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  z-index: 30;
-  transition: transform 0.2s ease;
+  display: flex; flex-direction: column;
+  position: fixed; left: 0; top: 0; bottom: 0;
+  z-index: 40;
+  transform: translateX(-100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: env(safe-area-inset-bottom);
 }
+.sidebar.open { transform: translateX(0); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); }
+.sidebar-close { display: inline-flex; }
+
 .brand {
-  padding: 18px 18px 14px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 11px;
+  display: flex; align-items: center; gap: 10px;
 }
 .brand-badge {
-  width: 38px; height: 38px; border-radius: 10px;
+  width: 36px; height: 36px; border-radius: 10px;
   background: linear-gradient(135deg, #1e3a8a, #f59e0b);
   display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
+  font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
 }
-.brand h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+.brand h1 { font-size: 14.5px; font-weight: 800; letter-spacing: 0.2px; }
 .brand span { font-size: 11px; color: var(--text-muted); display: block; }
 
-.nav-list { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.nav-list { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .nav-btn {
   display: flex; align-items: center; gap: 10px;
-  width: 100%; text-align: left; padding: 10px 12px;
-  background: transparent; border: none; border-radius: 9px;
-  color: var(--text-muted); font-size: 13.5px; font-weight: 600;
+  width: 100%; min-height: 44px; text-align: left; padding: 10px 12px;
+  background: transparent; border: none; border-radius: 10px;
+  color: var(--text-muted); font-size: 14px; font-weight: 600;
   cursor: pointer; transition: all 0.15s;
 }
 .nav-btn:hover { background: var(--bg-hover); color: var(--text); }
 .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 .nav-btn .nav-count {
-  margin-left: auto; font-size: 11px; padding: 2px 7px; border-radius: 99px;
+  margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 99px;
   background: var(--bg-hover); color: var(--text-muted);
 }
 .nav-btn.active .nav-count { background: var(--primary); color: #fff; }
 
-.sidebar-footer {
-  padding: 12px; border-top: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 8px;
-}
+.sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 .pomodoro-box {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
   padding: 10px 12px; text-align: center;
@@ -110,43 +126,79 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .pomo-time { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--accent); }
 .pomo-controls { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
 
-/* Main area */
-.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/* Main area & Topbar (Mobile First) */
+.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; width: 100%; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   background: var(--bg-elev); border-bottom: 1px solid var(--border);
-  padding: 10px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 12px; display: flex; align-items: center; gap: 8px;
 }
-.menu-toggle { display: none; }
-.search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 440px; }
+.menu-toggle { display: inline-flex; min-width: 40px; padding: 8px 10px; }
+.search-wrap { position: relative; flex: 1; min-width: 0; }
 .search-input {
-  width: 100%; padding: 8px 12px 8px 34px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--bg); font-size: 13.5px;
+  width: 100%; min-height: 40px; padding: 8px 12px 8px 34px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg); font-size: 16px;
 }
 .search-input:focus { outline: none; border-color: var(--primary); }
-.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.6; font-size: 14px; }
+.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.6; font-size: 14px; pointer-events: none; }
 .search-results {
-  position: absolute; top: 105%; left: 0; right: 0;
+  position: absolute; top: 106%; left: 0; right: 0;
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
-  box-shadow: var(--shadow); max-height: 360px; overflow-y: auto; z-index: 50; display: none;
+  box-shadow: var(--shadow); max-height: 60vh; overflow-y: auto; z-index: 50; display: none;
 }
 .search-results.open { display: block; }
 .search-item {
-  padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer;
+  padding: 12px; border-bottom: 1px solid var(--border); cursor: pointer;
   display: flex; flex-direction: column; gap: 2px;
 }
 .search-item:hover { background: var(--bg-hover); }
-.search-item small { color: var(--text-muted); font-size: 11.5px; }
+.search-item small { color: var(--text-muted); font-size: 12px; }
 
-.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.hide-xs { display: none; }
 
-.content { padding: 22px 24px 48px; max-width: 1240px; width: 100%; margin: 0 auto; }
+.content {
+  padding: 14px 12px calc(84px + env(safe-area-inset-bottom));
+  max-width: 1240px; width: 100%; margin: 0 auto; min-width: 0;
+}
+
+/* Bottom Navigation Bar (Mobile) */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--bg-elev); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+}
+.bottom-nav-btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-height: 50px; background: transparent; border: none; border-radius: 8px;
+  color: var(--text-muted); font-size: 10.5px; font-weight: 700; cursor: pointer;
+}
+.bottom-nav-btn span:first-child { font-size: 18px; line-height: 1; }
+.bottom-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+.bottom-nav-dot {
+  position: absolute; top: 5px; right: 16%;
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
+  background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Floating Back-to-Top */
+.fab-top {
+  position: fixed; right: 14px; bottom: calc(70px + env(safe-area-inset-bottom));
+  width: 42px; height: 42px; border-radius: 99px; border: 1px solid var(--border);
+  background: var(--bg-elev); color: var(--text); font-size: 18px; font-weight: 800;
+  box-shadow: var(--shadow); cursor: pointer; z-index: 25;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.fab-top.show { opacity: 1; pointer-events: auto; }
 
 /* Buttons & Badges */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--bg-card); color: var(--text); font-size: 13px; font-weight: 600;
+  min-height: 42px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text); font-size: 13.5px; font-weight: 600;
   cursor: pointer; transition: all 0.15s;
 }
 .btn:hover { background: var(--bg-hover); }
@@ -156,43 +208,68 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .btn-accent:hover { filter: brightness(1.06); background: var(--accent); }
 .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
-  background: var(--bg-hover); color: var(--text-muted);
+  background: var(--bg-hover); color: var(--text-muted); max-width: 100%;
 }
 .badge-primary { background: var(--primary-soft); color: var(--primary); }
 .badge-accent { background: var(--accent-soft); color: var(--accent); }
 .badge-success { background: var(--success-soft); color: var(--success); }
 .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
-/* Cards & Grids */
+/* Cards & Mobile-First Grids */
 .card {
   background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+  border-radius: var(--radius); padding: 14px 14px; box-shadow: var(--shadow);
+  min-width: 0; overflow-wrap: break-word;
 }
-.card-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.stack { display: flex; flex-direction: column; gap: 16px; }
+.card-title { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 .stat-card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 12px 14px; min-width: 0;
 }
-.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-.stat-value { font-size: 26px; font-weight: 800; margin-top: 4px; }
-.stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+.stat-value { font-size: 22px; font-weight: 800; margin-top: 3px; }
+.stat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
 .progress-track { width: 100%; height: 8px; background: var(--bg-hover); border-radius: 99px; overflow: hidden; }
 .progress-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.3s ease; }
 
-/* Study Content */
-.study-layout { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
-.module-list { display: flex; flex-direction: column; gap: 6px; max-height: 75vh; overflow-y: auto; padding-right: 4px; }
+/* Mobile-First Horizontal Scrollable Tabs */
+.tabs {
+  display: flex; gap: 6px;
+  flex-wrap: nowrap; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding-bottom: 4px; margin-bottom: 10px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; min-height: 40px; padding: 8px 13px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+  font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.tab-btn:hover { background: var(--bg-hover); color: var(--text); }
+.tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* Study Layout (Mobile-First Compact Selector) */
+.study-layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+.module-list { display: none; flex-direction: column; gap: 6px; max-height: 75vh; overflow-y: auto; padding-right: 4px; }
+.mobile-mod-bar { display: flex; flex-direction: column; gap: 8px; }
+.mobile-select {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--primary); background: var(--bg-card); color: var(--text);
+  font-size: 14.5px; font-weight: 700;
+}
+.mobile-nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
 .module-item {
   padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
   background: var(--bg-card); cursor: pointer; transition: all 0.15s;
@@ -201,18 +278,23 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .module-item.active { border-color: var(--primary); background: var(--primary-soft); }
 .module-item.done { border-left: 3px solid var(--success); }
 
-.prose h4 { font-size: 15px; font-weight: 800; color: var(--accent); margin: 16px 0 8px; }
+/* Prose & Responsive Tables */
+.prose { font-size: 15px; line-height: 1.65; }
+.prose h4 { font-size: 15.5px; font-weight: 800; color: var(--accent); margin: 16px 0 8px; }
 .prose h4:first-child { margin-top: 0; }
-.prose p { margin-bottom: 10px; font-size: 14.5px; }
-.prose ul { padding-left: 20px; margin-bottom: 10px; }
-.prose li { margin-bottom: 6px; font-size: 14.2px; }
-.prose table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13.5px; }
+.prose p { margin-bottom: 10px; }
+.prose ul { padding-left: 18px; margin-bottom: 10px; }
+.prose li { margin-bottom: 7px; }
+.prose table {
+  display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-collapse: collapse; margin: 10px 0 14px; font-size: 13.5px;
+}
 .prose th, .prose td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
 .prose th { background: var(--bg-hover); font-weight: 700; }
 
 .callout {
-  padding: 13px 15px; border-radius: 10px; border: 1px solid var(--border);
-  margin-top: 12px; font-size: 13.8px;
+  padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+  margin-top: 12px; font-size: 14px; line-height: 1.55;
 }
 .callout-warn { background: var(--accent-soft); border-color: var(--accent); }
 .callout-info { background: var(--primary-soft); border-color: var(--primary); }
@@ -221,75 +303,65 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .callout ul { padding-left: 18px; margin-top: 6px; }
 .callout li { margin-bottom: 5px; }
 
-/* Tabs */
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-.tab-btn {
-  padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--bg-card); color: var(--text-muted); font-size: 13px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tab-btn:hover { background: var(--bg-hover); color: var(--text); }
-.tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
 /* Lei Seca Cloze */
 .cloze-blank {
-  display: inline-block; min-width: 72px; padding: 1px 8px; margin: 0 2px;
-  border-radius: 6px; border: 1px dashed var(--accent);
+  display: inline-block; min-width: 72px; padding: 3px 9px; margin: 2px;
+  border-radius: 7px; border: 1.5px dashed var(--accent);
   background: var(--accent-soft); color: transparent;
   cursor: pointer; user-select: none; font-weight: 700; transition: all 0.15s;
 }
 .cloze-blank.revealed { color: var(--accent); background: transparent; border-style: solid; }
-.cloze-highlight { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
+.cloze-highlight { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
 
-/* Questions */
+/* Questions (Thumb-friendly) */
 .q-option {
   display: flex; align-items: flex-start; gap: 10px;
-  width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
-  border-radius: 9px; border: 1px solid var(--border); background: var(--bg);
-  cursor: pointer; font-size: 14px; transition: all 0.15s;
+  width: 100%; min-height: 48px; text-align: left; padding: 12px; margin-bottom: 8px;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
+  cursor: pointer; font-size: 14.5px; line-height: 1.45; transition: all 0.15s;
 }
 .q-option:hover:not(:disabled) { border-color: var(--primary); background: var(--bg-hover); }
 .q-option.selected { border-color: var(--primary); background: var(--primary-soft); }
 .q-option.correct { border-color: var(--success); background: var(--success-soft); }
 .q-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
 .q-letter {
-  width: 24px; height: 24px; border-radius: 6px; background: var(--bg-hover);
+  width: 26px; height: 26px; border-radius: 7px; background: var(--bg-hover);
   display: inline-flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 12px; flex-shrink: 0;
+  font-weight: 800; font-size: 12.5px; flex-shrink: 0; margin-top: 1px;
 }
 
 /* Flashcards */
 .flashcard-stage {
-  min-height: 240px; padding: 28px; border-radius: 14px;
+  min-height: 220px; padding: 22px 16px; border-radius: 14px;
   border: 2px solid var(--border); background: var(--bg-card);
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; cursor: pointer; transition: border-color 0.2s;
 }
 .flashcard-stage:hover { border-color: var(--primary); }
-.flashcard-q { font-size: 19px; font-weight: 700; max-width: 720px; }
-.flashcard-a { font-size: 16.5px; color: var(--success); font-weight: 600; max-width: 740px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.flashcard-q { font-size: 17.5px; font-weight: 700; max-width: 720px; line-height: 1.45; }
+.flashcard-a { font-size: 15.5px; color: var(--success); font-weight: 600; max-width: 740px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
 
 /* Discursiva */
 .disc-textarea {
-  width: 100%; min-height: 320px; padding: 14px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--bg); font-size: 14.5px;
-  line-height: 1.65; resize: vertical;
+  width: 100%; min-height: 260px; padding: 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg); font-size: 16px;
+  line-height: 1.6; resize: vertical;
 }
 .disc-textarea:focus { outline: none; border-color: var(--primary); }
 .rubric-row {
-  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+  display: flex; align-items: flex-start; gap: 10px; min-height: 46px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 9px; margin-bottom: 8px; cursor: pointer;
 }
 .rubric-row:hover { background: var(--bg-hover); }
 
 /* Plan */
 .week-day {
-  display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center;
-  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: start;
+  padding: 12px; border-bottom: 1px solid var(--border);
 }
 .week-day:last-child { border-bottom: none; }
 .day-pill {
-  font-weight: 800; font-size: 12px; text-align: center; padding: 5px;
+  font-weight: 800; font-size: 12px; text-align: center; padding: 6px 4px;
   border-radius: 7px; background: var(--bg-hover);
 }
 .week-day.checked { opacity: 0.72; }
@@ -297,36 +369,56 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 
 .hours-bar { display: flex; gap: 6px; flex-wrap: wrap; }
 .hour-pill {
-  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+  min-height: 40px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border);
   background: var(--bg); font-weight: 700; font-size: 13px; cursor: pointer;
 }
 .hour-pill.active { background: var(--accent); border-color: var(--accent); color: #0b1120; }
 
-/* Responsive */
-@media (max-width: 980px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .study-layout { grid-template-columns: 1fr; }
-  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
-  .sidebar.open { transform: translateX(0); }
-  .menu-toggle { display: inline-flex; }
+/* Tablet Breakpoint (>= 640px) */
+@media (min-width: 640px) {
+  .content { padding: 18px 20px calc(86px + env(safe-area-inset-bottom)); }
+  .card { padding: 18px 20px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .hide-xs { display: inline-flex; }
+  .search-input { font-size: 14px; }
+  .disc-textarea { font-size: 14.5px; min-height: 310px; }
+  .week-day { grid-template-columns: 54px 1fr auto; align-items: center; }
 }
-@media (max-width: 640px) {
-  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .content { padding: 14px; }
-  .week-day { grid-template-columns: 46px 1fr; }
+
+/* Desktop Breakpoint (>= 980px) */
+@media (min-width: 980px) {
+  .sidebar {
+    position: sticky; width: 256px; height: 100vh;
+    transform: none; box-shadow: none;
+  }
+  .sidebar-backdrop, .sidebar-close, .menu-toggle, .bottom-nav, .mobile-mod-bar { display: none !important; }
+  .module-list { display: flex; }
+  .study-layout { grid-template-columns: 300px 1fr; gap: 18px; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tabs { flex-wrap: wrap; overflow-x: visible; }
+  .topbar { padding: 10px 20px; gap: 12px; }
+  .search-wrap { max-width: 440px; }
+  .content { padding: 22px 24px 48px; }
+  .fab-top { bottom: 24px; right: 24px; }
+  .prose table { display: table; }
+  .stat-value { font-size: 26px; }
 }
 </style>
 </head>
 <body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
       <div class="brand">
         <div class="brand-badge">PM</div>
-        <div>
+        <div style="flex:1;min-width:0">
           <h1>CFO PMERJ • QOEM</h1>
-          <span>CESGRANRIO • Plano 12 Semanas</span>
+          <span>CESGRANRIO • 12 Semanas</span>
         </div>
+        <button class="btn btn-sm sidebar-close" id="sidebarClose" aria-label="Fechar menu">✕</button>
       </div>
 
       <nav class="nav-list" id="navList"></nav>
@@ -346,16 +438,16 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 
     <div class="main-area">
       <header class="topbar">
-        <button class="btn btn-sm menu-toggle" id="menuToggle">☰ Menu</button>
+        <button class="btn btn-sm menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" id="globalSearch" placeholder="Buscar tópico, lei, súmula, questão ou flashcard..." autocomplete="off" />
+          <input type="search" class="search-input" id="globalSearch" placeholder="Buscar tópico, lei, súmula ou questão..." autocomplete="off" />
           <div class="search-results" id="searchResults"></div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-sm" id="themeToggle" title="Alternar modo claro/escuro">☀️ Claro</button>
-          <button class="btn btn-sm" id="exportBtn" title="Exportar backup JSON do seu progresso">⬇ Exportar</button>
-          <label class="btn btn-sm" style="cursor:pointer" title="Importar backup JSON">
+          <button class="btn btn-sm" id="themeToggle" title="Alternar modo claro/escuro">☀️</button>
+          <button class="btn btn-sm hide-xs" id="exportBtn" title="Exportar backup JSON">⬇ Exportar</button>
+          <label class="btn btn-sm hide-xs" style="cursor:pointer" title="Importar backup JSON">
             ⬆ Importar
             <input type="file" id="importInput" accept=".json" style="display:none" />
           </label>
@@ -365,6 +457,9 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
       <main class="content" id="appMain"></main>
     </div>
   </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navegação rápida mobile"></nav>
+  <button class="fab-top" id="fabTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
   <script>window.PMERJ_DATA = window.PMERJ_DATA || {};
 
@@ -521,7 +616,7 @@ window.PMERJ_DATA.studyPlan = {
         { day: "Qua", subjects: ["dh", "const"], topics: ["dh-7", "const-8"], focus: "Fundamentos Constitucionais de Direitos Humanos + Revisão de Ordem Social e MP", review: "Flashcards SM-2" },
         { day: "Qui", subjects: ["penal", "cpp"], topics: ["penal-11", "cpp-9"], focus: "Jurisprudência STF/STJ em Direito Penal + Jurisprudência STF/STJ em Processo Penal (Súmulas quentes)", review: "Lei Seca: Interceptação 9.296 e LEP" },
         { day: "Sex", subjects: ["adm", "const", "penal", "cpp"], topics: ["adm-10", "cpp-8"], focus: "Bateria de 40 questões CESGRANRIO sobre os tópicos finais do edital", review: "Caderno de Erros" },
-        { day: "Sáb", subjects: ["cpp", "const"], topics: ["cpp-9", "const-3"], focus: "Treino Duplo de Discursiva (CPP + Const — 1h30) + Revisão de espelho", review: "100% do edital teoricamente coberto!" },
+        { day: "Sáb", subjects: ["cpp", "const"], topics: ["cpp-9", "const-3"], focus: "Treino Duplo de Discursiva (CPP + Const — 1h30) + Revisão de espelho", review: "Primeiro ciclo completo pelos 53 módulos concluído!" },
         { day: "Dom", subjects: ["adm", "const", "penal", "cpp", "cpm", "dh"], topics: ["adm-1", "dh-7"], focus: "Checklist de cobertura de todos os tópicos + Descanso estratégico", review: "Marco: Edital Fechado" }
       ]
     },
@@ -3185,14 +3280,14 @@ window.PMERJ_DATA.subjects.push({
         </ul>
         <h4>2. Hierarquia dos Tratados no Brasil (STF RE 466.343) e Controle de Convencionalidade</h4>
         <ul>
-          <li><strong>Rito Art. 5º, §3º CF (2 turnos, 3/5 cada Casa):</strong> equivalente a <strong>Emenda Constitucional</strong> (4 tratados até hoje: Convenção PCD + Protocolo, Tratado de Marraquexe, Convenção Interamericana contra o Racismo).</li>
+          <li><strong>Rito Art. 5º, §3º CF (2 turnos, 3/5 cada Casa):</strong> equivalente a <strong>Emenda Constitucional</strong> (4 atos internacionais — 3 convenções + 1 protocolo facultativo: Convenção PCD e seu Protocolo Facultativo [Dec. 6.949/09], Tratado de Marraquexe [Dec. 9.522/18] e Convenção Interamericana contra o Racismo [Dec. 10.932/22]).</li>
           <li><strong>Demais Tratados de DH (ex.: Pacto de São José):</strong> status <strong>SUPRALEGAL</strong> (acima das leis ordinárias, abaixo da CF/88).</li>
           <li><strong>Tratados Comuns (não-DH):</strong> status de <strong>Lei Ordinária</strong>.</li>
           <li><strong>Controle de Convencionalidade:</strong> compatibilização das leis internas com tratados internacionais de DH (difuso — todo juiz brasileiro pode fazer; concentrado — Corte IDH).</li>
         </ul>
       `,
       keyPoints: [
-        "Decore os 4 tratados com status de Emenda Constitucional no Brasil (art. 5º, §3º CF): Convenção PCD (2009), Protocolo Facultativo PCD (2009), Tratado de Marraquexe (2018) e Convenção Interamericana contra o Racismo (2022)!",
+        "Decore os atos internacionais com status de Emenda Constitucional no Brasil (art. 5º, §3º CF): Convenção PCD e seu Protocolo Facultativo (Dec. 6.949/09), Tratado de Marraquexe (Dec. 9.522/18) e Convenção Interamericana contra o Racismo (Dec. 10.932/22).",
         "Pacto de São José da Costa Rica (Decreto 678/92) tem status SUPRALEGAL (STF RE 466.343).",
         "Indivíduos NÃO podem acionar diretamente a Corte IDH — devem peticionar primeiro à Comissão Interamericana (CIDH), após esgotamento dos recursos internos (salvo demora injustificada).",
         "Características dos DH: Universalidade, Indivisibilidade, Interdependência, Inalienabilidade, Imprescritibilidade, Historicidade e Vedação ao Retrocesso."
@@ -3327,7 +3422,7 @@ window.PMERJ_DATA.subjects.push({
         "Sentença da Corte Interamericana de Direitos Humanos no Caso Nova Brasília"
       ],
       summary: `
-        <h4>1. ADPF 635 ("ADPF das Favelas") — Julgamento de Mérito pelo STF (Abril/2025)! — QUESTÃO GARANTIDA NA PROVA!</h4>
+        <h4>1. ADPF 635 ("ADPF das Favelas") — Julgamento de Mérito pelo STF (Abril/2025) — Altíssima Incidência no CFO PMERJ</h4>
         <p>Proposta pelo PSB em 2019 (Rel. Min. Edson Fachin; voto <em>per curiam</em> unânime em 03/04/2025). O Plenário do STF julgou <strong>PARCIALMENTE PROCEDENTE</strong> a ADPF 635 para:</p>
         <ul>
           <li><strong>Natureza estrutural do litígio:</strong> reconheceu a omissão parcial do Estado e a violação de direitos fundamentais (e também a grave violação de DH por organizações criminosas que dominam territórios), mas <strong>NÃO reconheceu o Estado de Coisas Inconstitucional (ECI)</strong> diante dos avanços normativos do RJ!</li>
@@ -3337,7 +3432,7 @@ window.PMERJ_DATA.subjects.push({
           <li><strong>Operações em Escolas/Hospitais e Uso de Helicópteros:</strong> proteção reforçada ao entorno de escolas, creches e unidades de saúde (exigência de proporcionalidade estrita e ambulâncias disponíveis); vedação do uso de helicópteros como plataforma de tiros indiscriminados; <strong>excepcionalidade de buscas domiciliares</strong> (só de dia com mandado ou fundadas razões em flagrante).</li>
           <li><strong>Investigação Independente e Polícia Federal:</strong> atuação do <strong>MP/RJ</strong> no controle externo e instauração de inquérito pela <strong>Polícia Federal</strong> para investigar organizações criminosas com repercussão interestadual/internacional e lavagem de dinheiro no RJ; determinação de plano para <strong>recuperação territorial</strong> de áreas dominadas pelo crime organizado!</li>
         </ul>
-        <h4>2. Caso Favela Nova Brasília vs. Brasil — Corte IDH (Sentença de 16/02/2017) — QUESTÃO GARANTIDA!</h4>
+        <h4>2. Caso Favela Nova Brasília vs. Brasil — Corte IDH (Sentença de 16/02/2017) — Altíssima Incidência</h4>
         <ul>
           <li><strong>Fatos:</strong> Duas incursões da Polícia Civil do RJ na Favela Nova Brasília (Complexo do Alemão) em <strong>18/10/1994</strong> (13 homens mortos, sendo 4 crianças, + 3 mulheres vítimas de violência sexual/estupro) e <strong>08/05/1995</strong> (13 homens mortos) = <strong>26 mortos e 3 mulheres violentadas</strong>.</li>
           <li><strong>Condenação do Brasil:</strong> Como o Brasil só reconheceu a competência da Corte em 10/12/1998, a Corte condenou o Estado brasileiro pelas falhas posteriores na investigação — violação aos <strong>arts. 8.1 (garantias judiciais — independência, imparcialidade, devida diligência e prazo razoável), 25 (proteção judicial) e 5.1 (integridade pessoal dos familiares)</strong> da Convenção Americana (CADH).</li>
@@ -6718,7 +6813,7 @@ window.PMERJ_DATA.flashcards = [
   { id: "fc-const-5", subject: "const", front: "Quais os requisitos e o prazo do Mandado de Segurança e do Habeas Data?", back: "MS (Lei 12.016/09): direito líquido e certo (prova pré-constituída), prazo decadencial de 120 dias. HD (Lei 9.507/97): dados pessoais, gratuito, EXIGE prévia recusa administrativa (Súmula 2 STJ)." },
   { id: "fc-const-6", subject: "const", front: "A Polícia Militar pode lavrar Termo Circunstanciado de Ocorrência (TCO)?", back: "SIM! O STF (ADIs 3.807 e 5.637) decidiu que a lavratura de TCO não é ato privativo de Delegado de Polícia e pode ser realizada pela Polícia Militar." },
   { id: "fc-const-7", subject: "const", front: "O que mudou na perda da nacionalidade brasileira com a EC 131/2023?", back: "Acabou a perda automática por adquirir outra nacionalidade! Agora só há perda por: (i) fraude/atentado ao Estado Democrático (naturalizado) ou (ii) pedido expresso, ressalvada apatridia." },
-  { id: "fc-const-8", subject: "const", front: "Quais são os 4 tratados internacionais com status de Emenda Constitucional no Brasil (art. 5º, §3º)?", back: "1) Convenção sobre Direitos das Pessoas com Deficiência; 2) Seu Protocolo Facultativo; 3) Tratado de Marraquexe; 4) Convenção Interamericana contra o Racismo (Dec. 10.932/22)." },
+  { id: "fc-const-8", subject: "const", front: "Quais atos internacionais têm status de Emenda Constitucional no Brasil (art. 5º, §3º)?", back: "3 convenções + 1 protocolo facultativo (4 atos): 1) Convenção sobre Direitos das Pessoas com Deficiência e 2) seu Protocolo Facultativo (Dec. 6.949/09); 3) Tratado de Marraquexe (Dec. 9.522/18); 4) Convenção Interamericana contra o Racismo (Dec. 10.932/22)." },
   { id: "fc-const-9", subject: "const", front: "Qual o efeito da superveniência de lei federal de normas gerais na competência concorrente (art. 24, §4º)?", back: "SUSPENDE a eficácia da lei estadual, no que lhe for contrário (NÃO revoga!)." },
   { id: "fc-const-10", subject: "const", front: "Quem julga a perda do posto e da patente de Oficial da PMERJ segundo a CF/88 e a CERJ?", back: "O Tribunal de Justiça do Estado do Rio de Janeiro (TJ/RJ), em procedimento específico (Conselho de Justificação — art. 125, §4º e art. 142, §3º, VI/VII CF). Nunca ato isolado do Governador!" },
 
@@ -7357,7 +7452,20 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
   function applyTheme() {
     document.body.classList.toggle("light", state.theme === "light");
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = state.theme === "light" ? "🌙 Escuro" : "☀️ Claro";
+    if (btn) btn.textContent = state.theme === "light" ? "🌙" : "☀️";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "light" ? "#f4f6fb" : "#0b1120");
+  }
+
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.classList.add("open");
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.classList.remove("open");
   }
 
   // Navigation
@@ -7387,10 +7495,44 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
     nav.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
         ui.view = btn.dataset.nav;
-        document.getElementById("sidebar").classList.remove("open");
+        closeSidebar();
         render();
+        window.scrollTo({ top: 0 });
       });
     });
+
+    // Mobile Bottom Navigation Bar
+    const bnav = document.getElementById("bottomNav");
+    if (bnav) {
+      const extraActive = ["leiseca", "errors", "flashcards", "discursiva", "library"].includes(ui.view);
+      const pendingBadge = getActiveErrors("all").length;
+      const bottomItems = [
+        { id: "dashboard", icon: "📊", label: "Painel" },
+        { id: "plan", icon: "📅", label: "Plano" },
+        { id: "study", icon: "📚", label: "Apostilas" },
+        { id: "questions", icon: "🎯", label: "Questões" },
+        { id: "__more", icon: "☰", label: "Mais", active: extraActive, dot: pendingBadge }
+      ];
+      bnav.innerHTML = bottomItems.map((it) => `
+        <button class="bottom-nav-btn ${(it.active !== undefined ? it.active : ui.view === it.id) ? "active" : ""}" data-bnav="${it.id}">
+          <span>${it.icon}</span>
+          <span>${it.label}</span>
+          ${it.dot ? `<span class="bottom-nav-dot">${it.dot}</span>` : ""}
+        </button>
+      `).join("");
+      bnav.querySelectorAll("[data-bnav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.bnav === "__more") {
+            openSidebar();
+          } else {
+            ui.view = btn.dataset.bnav;
+            closeSidebar();
+            render();
+            window.scrollTo({ top: 0 });
+          }
+        });
+      });
+    }
   }
 
   // ==================== 1. DASHBOARD ====================
@@ -7622,6 +7764,16 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
         </div>
 
         <div class="study-layout">
+          <div class="mobile-mod-bar">
+            <select class="mobile-select" id="mobileModSelect" aria-label="Selecionar módulo">
+              ${subj.modules.map((m, idx) => `<option value="${m.id}" ${m.id === mod.id ? "selected" : ""}>Módulo ${idx + 1}: ${esc(m.title)} ${state.completedModules[m.id] ? "✓" : ""}</option>`).join("")}
+            </select>
+            <div class="mobile-nav-pair">
+              <button class="btn btn-sm" id="prevModBtn" ${subj.modules.findIndex((x) => x.id === mod.id) === 0 ? "disabled" : ""}>← Módulo Anterior</button>
+              <button class="btn btn-sm btn-primary" id="nextModBtn" ${subj.modules.findIndex((x) => x.id === mod.id) === subj.modules.length - 1 ? "disabled" : ""}>Próximo Módulo →</button>
+            </div>
+          </div>
+
           <div class="module-list">
             ${subj.modules.map((m, idx) => `
               <div class="module-item ${m.id === mod.id ? "active" : ""} ${state.completedModules[m.id] ? "done" : ""}" data-study-mod="${m.id}">
@@ -8194,6 +8346,12 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
         </div>
 
         <div class="study-layout">
+          <div class="mobile-mod-bar">
+            <select class="mobile-select" id="mobileDiscSelect" aria-label="Selecionar questão discursiva">
+              ${list.map((d, idx) => `<option value="${d.id}" ${d.id === current.id ? "selected" : ""}>${idx + 1}. [${getSubject(d.subject).shortName}] ${esc(d.title)}</option>`).join("")}
+            </select>
+          </div>
+
           <div class="module-list">
             ${list.map((d, idx) => {
               const dSubj = getSubject(d.subject);
@@ -8366,6 +8524,22 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
       ui.studyModule = el.dataset.studyMod;
       render();
     }));
+    const mobModSel = document.getElementById("mobileModSelect");
+    if (mobModSel) mobModSel.addEventListener("change", () => { ui.studyModule = mobModSel.value; render(); });
+    const prevModBtn = document.getElementById("prevModBtn");
+    if (prevModBtn) prevModBtn.addEventListener("click", () => {
+      const mods = getSubject(ui.studySubject).modules;
+      const i = mods.findIndex((x) => x.id === ui.studyModule);
+      if (i > 0) { ui.studyModule = mods[i - 1].id; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    const nextModBtn = document.getElementById("nextModBtn");
+    if (nextModBtn) nextModBtn.addEventListener("click", () => {
+      const mods = getSubject(ui.studySubject).modules;
+      const i = mods.findIndex((x) => x.id === ui.studyModule);
+      if (i < mods.length - 1) { ui.studyModule = mods[i + 1].id; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    const mobDiscSel = document.getElementById("mobileDiscSelect");
+    if (mobDiscSel) mobDiscSel.addEventListener("change", () => { ui.discSelected = mobDiscSel.value; ui.discShowModel = false; render(); });
     const toggleModDone = document.getElementById("toggleModDone");
     if (toggleModDone) {
       toggleModDone.addEventListener("click", () => {
@@ -8629,8 +8803,22 @@ c) As armas apreendidas no galpão PODEM ser aproveitadas como prova válida no 
   // ==================== EXPORT / IMPORT & TOPBAR ====================
   function setupTopbar() {
     document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+      const sb = document.getElementById("sidebar");
+      if (sb.classList.contains("open")) closeSidebar();
+      else openSidebar();
     });
+    const sbClose = document.getElementById("sidebarClose");
+    if (sbClose) sbClose.addEventListener("click", closeSidebar);
+    const sbBackdrop = document.getElementById("sidebarBackdrop");
+    if (sbBackdrop) sbBackdrop.addEventListener("click", closeSidebar);
+
+    const fab = document.getElementById("fabTop");
+    if (fab) {
+      window.addEventListener("scroll", () => {
+        fab.classList.toggle("show", window.scrollY > 320);
+      }, { passive: true });
+      fab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
     document.getElementById("themeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();
